@@ -39,15 +39,15 @@ int main() {
 
 ## Installation
 
-This works with valgrind-3.19.0.  I assume it will work with 3.19.X.
+This works with valgrind-3.20.0.  I assume it will work with 3.20.X.
 To work with older versions of valgrind, try other git branches.
 
 To install:
 
-1. Download and unpack valgrind-3.19.X
+1. Download and unpack valgrind-3.20.X
 
 2. Clone or otherwise install this cputil distribution in a directory
-   called *cputil* under valgrind-3.19.X
+   called *cputil* under valgrind-3.20.X
 
 3. In the valgrind top-level directory execute:
    ```
