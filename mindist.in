@@ -10,7 +10,7 @@
 # without any warranty.
 
 prefix=@prefix@
-libexecdir=@libeexecdir@
+libexecdir=@libexecdir@
 libdir=@libdir@
 includedir=@includedir@
 
