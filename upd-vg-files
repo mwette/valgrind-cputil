@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 #
 # upd-vg-files
 #
@@ -19,8 +19,8 @@ if [ ! -f Makefile.am-orig ]; then
   mv Makefile.am Makefile.am-orig
 fi
 
-cp configure.ac-orig confgure.ac
-ed -s configure.ac  << 'EndOfInput'
+cp configure.ac-orig configure.ac
+ed -s configure.ac  <<'EndOfInput'
 /^   none\/Makefile
 i
    cputil/Makefile
