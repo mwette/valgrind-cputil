@@ -1,6 +1,7 @@
 #!/bin/sh
 #
 # rundemo
+#   $ ./rundemo ./demo1
 #
 # v131123a
 

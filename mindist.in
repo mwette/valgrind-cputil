@@ -96,7 +96,7 @@ rm -rf $exe $lib
 # generate driver script
 echo '#!/bin/sh'                                       >$top/bin/cputil
 echo 'top=$(realpath $(dirname $0)/..)'                >>$top/bin/cputil
-echo 'VALGRIND_LIB=$top/libexec/cputil"                >>$top/bin/cputil
+echo 'VALGRIND_LIB=$top/libexec/cputil'                >>$top/bin/cputil
 echo 'VALGRIND_LAUNCHER=$VALGRIND_LIB'                 >>$top/bin/cputil
 echo 'export VALGRIND_LIB VALGRIND_LAUNCHER'           >>$top/bin/cputil
 echo '$VALGRIND_LIB/valgrind -q --tool=cputil "$@"'    >>$top/bin/cputil
