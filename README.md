@@ -117,12 +117,14 @@ Look in cputil/tests/demo1.c
 If you see the following error during compilation then your version of 
 valgrind still does works to MPI1.  
 
+  ```
   libmpiwrap.c: In function 'showTy':
   libmpiwrap.c:281:19: error: 'MPI_UB' undeclared (first use in this function);
       did you mean 'MPI_IO'?
     281 |    else if (ty == MPI_UB)             fprintf(f,"UB");
         |                   ^~~~~~
         |                   MPI_IO
+  ```
 
 The included patch
 	0001-Drop-MPI-1-support.patch
