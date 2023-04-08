@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 #
 # upd-vg-files
 #
@@ -7,6 +7,11 @@ if [ ! -f configure.ac ]; then
   echo "expecting to see configure.ac -- quitting"
   exit 1
 fi
+if [ ! -f Makefile.am ]; then
+  echo "expecting to see Makefile.am -- quitting"
+  exit 1
+fi
+
 if [ ! -f configure.ac-orig ]; then
   mv configure.ac configure.ac-orig
 fi
@@ -16,18 +21,18 @@ fi
 
 cp configure.ac-orig confgure.ac
 ed -s configure.ac  << 'EndOfInput'
-/^   none\/Makefile/
+/^   none\/Makefile
 i
-  cputil/Makefile
-  cputil/tests/Makefile
-  cputil/mindist
+   cputil/Makefile
+   cputil/tests/Makefile
+   cputil/mindist
 .
 wq
 EndOfInput
 
 cp Makefile.am-orig Makefile.am
 ed -s Makefile.am  << 'EndOfInput'
-/^		none/
+/^		none
 i
 		cputil \
 .
