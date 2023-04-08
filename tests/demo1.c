@@ -26,7 +26,7 @@ main()
   prev = 0; curr = 0;
   for (i = 0; i < 5; i++) {
     CU_CLRCTR();
-    z = foo(1.2, 3.6);
+    z += foo(1.2, 3.6);
     curr = CU_GETCTR();
     div = CU_GETDIV();
     printf("count: %lu/%lu\t", curr + prev, div);

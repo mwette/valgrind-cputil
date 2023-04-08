@@ -10,6 +10,7 @@
 # without any warranty.
 
 prefix=@prefix@
+exec_prefix=@exec_prefix@
 libexecdir=@libexecdir@
 libdir=@libdir@
 includedir=@includedir@
@@ -32,9 +33,9 @@ else
     destdir=$destdir/
 fi
 
-cu_execdir=`echo $libexecdir | sed -e 's/valgrind/cputil/'`
+cu_execdir=$libexecdir/cputil
 top=$destdir$prefix
-exe=$destdir$libexecdir
+exe=$destdir$libexecdir/valgrind
 lib=$destdir$libdir
 inc=$destdir$includedir
 cu_exe=$destdir$cu_execdir
@@ -91,7 +92,6 @@ if [ ! -d $cu_exe ]; then mv $exe $cu_exe; fi
 
 # cleanup
 rm -rf $exe $lib
-if [ -d $destdir$prefix/libexec ]; then rmdir $destdir$prefix/lib; fi
 
 # generate driver script
 echo "#!/bin/sh"                                       >$top/bin/cputil

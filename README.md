@@ -1,6 +1,6 @@
 # cputil - a valgrind tool for estimating CPU utilization
 
-Copyright (C) 2016-2017,2021 -- Matthew R. Wette.
+Copyright (C) 2016-2017,2021,2023 -- Matthew Wette.
 
 Permission is granted to copy, distribute and/or modify this document
 under the terms of the GNU Free Documentation License, Version 1.3 or
@@ -39,15 +39,15 @@ int main() {
 
 ## Installation
 
-This works with valgrind-3.17.0.  I assume it will work with 3.17.X.
+This works with valgrind-3.18.0.  I assume it will work with 3.18.X.
 To work with older versions of valgrind, try other git branches.
 
 To install:
 
-1. Download and unpack valgrind-3.17.X
+1. Download and unpack valgrind-3.18.X
 
 2. Clone or otherwise install this cputil distribution in a directory
-   called *cputil* under valgrind-3.17.X
+   called *cputil* under valgrind-3.18.X
 
 3. In the valgrind top-level directory execute:
    ```
@@ -75,7 +75,7 @@ To install:
    $ make 
    $ mkdir -p /var/tmp/bindist
    $ make DESTDIR=/var/tmp/bindist/ install
-   $ sh cputil/mindist /var/tmp/bindist
+   $ sh cputil/mindist DESTDIR=/var/tmp/bindist
    ```
    The above will generate a distribution.  To install, become root if 
    necessary, then execute the following:
