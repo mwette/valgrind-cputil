@@ -39,15 +39,15 @@ int main() {
 
 ## Installation
 
-This works with valgrind-3.20.0.  I assume it will work with 3.20.X.
+This works with valgrind-3.21.0.  I assume it will work with 3.21.X.
 To work with older versions of valgrind, try other git branches.
 
 To install:
 
-1. Download and unpack valgrind-3.20.X
+1. Download and unpack valgrind-3.21.X
 
 2. Clone or otherwise install this cputil distribution in a directory
-   called *cputil* under valgrind-3.20.X
+   called *cputil* under valgrind-3.21.X
 
 3. In the valgrind top-level directory execute:
    ```
@@ -69,18 +69,18 @@ To install:
    ```
 
 4b. Optionally, if you want a minimal distribution, use this sequence,
-    using /var/tmp/bindist as a place to install the distribution:
+    using /var/tmp/mindist as a place to install the distribution:
    ```
    $ ./configure --prefix=/usr/local
    $ make 
-   $ mkdir -p /var/tmp/bindist
-   $ make DESTDIR=/var/tmp/bindist/ install
-   $ sh cputil/mindist DESTDIR=/var/tmp/bindist
+   $ mkdir -p /var/tmp/mindist
+   $ make DESTDIR=/var/tmp/mindist/ install
+   $ sh cputil/mindist DESTDIR=/var/tmp/mindist
    ```
    The above will generate a distribution.  To install, become root if 
    necessary, then execute the following:
    ```
-   # cd /var/tmp/bindist
+   # cd /var/tmp/mindist
    # cd usr/local
    # tar cf - . | (cd /usr/local; tar xvf -)
    ```

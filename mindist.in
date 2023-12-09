@@ -18,7 +18,7 @@ includedir=@includedir@
 fail () {
   echo "usage: mindist DESTDIR=<dir>"
   echo "example:"
-  echo "       mindist DESTDIR=/var/tmp/bindist"
+  echo "       mindist DESTDIR=/var/tmp/mindist"
   exit 1
 }
 
@@ -87,6 +87,9 @@ rm -f $lib/*.a
 rm -f $lib/libmpiwrap*.so
 rm -f $exe/dh*
 rm -f $exe/*.xml
+
+rm -f $exe/valgrind-monitor-def.py
+rm -f $exe/valgrind-monitor.py
 
 if [ ! -d $cu_exe ]; then mv $exe $cu_exe; fi
 
