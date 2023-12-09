@@ -1,7 +1,4 @@
-# default valgrind/cputil count table
-# for valgrind-3.17.0
-#
-# ppc750 rough estimate
+# ppc750 valgrind/cputil count table
 #
 1	divisor
 #
@@ -205,8 +202,11 @@
 3	Iop_SqrtF64
 3	Iop_SqrtF32
 3	Iop_SqrtF16
+1	Iop_SubF16
+1	Iop_AddF16
 1	Iop_CmpF64
 1	Iop_CmpF32
+1	Iop_CmpF16
 1	Iop_CmpF128
 1	Iop_F64toI16S
 1	Iop_F64toI32S
@@ -242,10 +242,10 @@
 4	Iop_SubF128
 8	Iop_MulF128
 64	Iop_DivF128
-99	Iop_MAddF128
-99	Iop_MSubF128
-99	Iop_NegMAddF128
-99	Iop_NegMSubF128
+1	Iop_MAddF128
+1	Iop_MSubF128
+1	Iop_NegMAddF128
+1	Iop_NegMSubF128
 4	Iop_NegF128
 4	Iop_AbsF128
 2	Iop_SqrtF128
@@ -261,27 +261,27 @@
 1	Iop_F128toI64S
 1	Iop_F128toI32U
 1	Iop_F128toI64U
-99	Iop_F128toI128S
+1	Iop_F128toI128S
 1	Iop_F128toF64
 1	Iop_F128toF32
-99	Iop_RndF128
-99	Iop_TruncF128toI32S
-99	Iop_TruncF128toI32U
-99	Iop_TruncF128toI64U
-99	Iop_TruncF128toI64S
-99	Iop_TruncF128toI128U
-99	Iop_TruncF128toI128S
-99	Iop_AtanF64
-99	Iop_Yl2xF64
-99	Iop_Yl2xp1F64
+1	Iop_RndF128
+1	Iop_TruncF128toI32S
+1	Iop_TruncF128toI32U
+1	Iop_TruncF128toI64U
+1	Iop_TruncF128toI64S
+1	Iop_TruncF128toI128U
+1	Iop_TruncF128toI128S
+1	Iop_AtanF64
+1	Iop_Yl2xF64
+1	Iop_Yl2xp1F64
 31	Iop_PRemF64
 31	Iop_PRemC3210F64
 31	Iop_PRem1F64
 31	Iop_PRem1C3210F64
 1	Iop_ScaleF64
 1	Iop_SinF64
-99	Iop_CosF64
-99	Iop_TanF64
+50	Iop_CosF64
+50	Iop_TanF64
 1	Iop_2xm1F64
 1	Iop_RoundF128toInt
 1	Iop_RoundF64toInt
@@ -301,10 +301,10 @@
 2	Iop_RoundF64toF32
 5	Iop_RecpExpF64
 5	Iop_RecpExpF32
-99	Iop_MaxNumF64
-99	Iop_MinNumF64
-99	Iop_MaxNumF32
-99	Iop_MinNumF32
+1	Iop_MaxNumF64
+1	Iop_MinNumF64
+1	Iop_MaxNumF32
+1	Iop_MinNumF32
 1	Iop_F16toF64
 1	Iop_F64toF16
 1	Iop_F16toF32
@@ -411,7 +411,7 @@
 2	Iop_Mul32Fx2
 1	Iop_MulHi16Ux4
 1	Iop_MulHi16Sx4
-99	Iop_PolynomialMul8x8
+1	Iop_PolynomialMul8x8
 1	Iop_QDMulHi16Sx4
 1	Iop_QDMulHi32Sx2
 1	Iop_QRDMulHi16Sx4
@@ -447,10 +447,10 @@
 0	Iop_Cls16x4
 0	Iop_Cls32x2
 1	Iop_Clz64x2
-99	Iop_Ctz8x16
-99	Iop_Ctz16x8
-99	Iop_Ctz32x4
-99	Iop_Ctz64x2
+1	Iop_Ctz8x16
+1	Iop_Ctz16x8
+1	Iop_Ctz32x4
+1	Iop_Ctz64x2
 1	Iop_Shl8x8
 1	Iop_Shl16x4
 1	Iop_Shl32x2
@@ -585,7 +585,7 @@
 2	Iop_D128toF32
 2	Iop_D128toF64
 2	Iop_D128toF128
-0	Iop_RoundD64toInt
+2	Iop_RoundD64toInt
 2	Iop_RoundD128toInt
 1	Iop_CmpD64
 1	Iop_CmpD128
@@ -608,11 +608,18 @@
 1	Iop_BCDtoDPB
 1	Iop_BCDAdd
 1	Iop_BCDSub
-99	Iop_I128StoBCD128
-99	Iop_BCD128toI128S
+1	Iop_I128StoBCD128
+1	Iop_BCD128toI128S
 1	Iop_ReinterpI64asD64
 1	Iop_ReinterpD64asI64
-1	Iop_Add16Fx8
+9	Iop_Sqrt16Fx8
+9	Iop_Add16Fx8
+9	Iop_Sub16Fx8
+9	Iop_CmpLT16Fx8
+9	Iop_CmpLE16Fx8
+9	Iop_CmpEQ16Fx8
+9	Iop_Abs16Fx8
+9	Iop_Neg16Fx8
 1	Iop_Add32Fx4
 1	Iop_Sub32Fx4
 2	Iop_Mul32Fx4
@@ -629,11 +636,8 @@
 1	Iop_CmpGE32Fx4
 1	Iop_PwMax32Fx4
 1	Iop_PwMin32Fx4
-1	Iop_Abs16Fx8
 1	Iop_Abs32Fx4
-1	Iop_Neg16Fx8
 1	Iop_Neg32Fx4
-2	Iop_Sqrt16Fx8
 2	Iop_Sqrt32Fx4
 1	Iop_RecipEst32Fx4
 1	Iop_RecipStep32Fx4
