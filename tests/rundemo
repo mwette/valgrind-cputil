@@ -13,7 +13,7 @@ export VALGRIND_LIB
 vg=$vgdir/coregrind/valgrind
 
 if [ $# -eq 0 ]; then
-    echo "usage: rundemo [-x|-t|-d|-l] [demo1|demo2]"
+    echo "usage: rundemo [-x|-t|-d|-l] [demo1|demo2] [args]"
     echo "       -x  print full command string and exit"
     echo "       -t  dump trace information to stderr"
     echo "       -d  dump op table to file dump.cnt"
@@ -30,8 +30,8 @@ while [ $# -gt 0 ]; do
   -d) xpa="$xpa --dump-op-table=dump.cnt"; ;;
   -l) xpa="$xpa --load-op-table=load.cnt"; ;;
   -x) shownoexec=1; ;;
-  demo*) demo=./$1; ;;
-  *) demo=$1; ;;
+  demo*) demo="./$*"; break;;
+  *) echo "bad command"; exit 1;;
   esac
   shift
 done
