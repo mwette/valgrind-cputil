@@ -445,6 +445,7 @@ static Int cu_expr_cnt(IRExpr *expr)
    IROp op;
    IRType ty;
 
+   op = Iop_INVALID;
    switch (expr->tag) {
       case Iex_Binder: return 0;
       case Iex_Get: return 0;
@@ -623,6 +624,7 @@ IRSB* cu_instrument ( VgCallbackClosure* closure,
     * remove the small number of clock cycles to implement clientrequest.
     */
    lclkcnt = cu_divisor;	/* Count the clocks to branch here. */
+   lastst = Ist_Exit;
    for (/*use current i*/; i < sbIn->stmts_used; i++) {
       IRStmt* st = sbIn->stmts[i];
       if (!st || st->tag == Ist_NoOp) continue;
@@ -741,7 +743,7 @@ IRSB* cu_instrument ( VgCallbackClosure* closure,
             addStmtToIRSB( sbOut, st );
             break;
          default:
-	    VG_(printf)("cu_main: st->tag=%d\n", st->tag);
+	    VG_(printf)("cu_main: st->tag=%u\n", st->tag);
             tl_assert(0);
       }
       lastst = st->tag;
@@ -978,7 +980,7 @@ static Bool cu_load_op_table(const HChar *filename)
       if (0 <= cval && cval <= 1999) {	/* arbitrary max clock count */
          cu_ld_counts[ix] = cval;
       } else {
-	 VG_(umsg)("invalid clock count: %d, line %d\n", cval, ln);
+	 VG_(umsg)("invalid clock count: %u, line %d\n", cval, ln);
 	 VG_(umsg)("          expect in: [0,1999]\n");
 	 return False;
       }
@@ -1006,7 +1008,7 @@ static Bool cu_load_op_table(const HChar *filename)
       if (0 <= cval && cval <= 1999) {	/* arbitrary max clock count */
          cu_op_counts[ix] = cval;
       } else {
-	 VG_(umsg)("invalid clock count: %d, line %d\n", cval, ln);
+	 VG_(umsg)("invalid clock count: %u, line %d\n", cval, ln);
 	 VG_(umsg)("          expect in: [0,1999]\n");
 	 return False;
       }

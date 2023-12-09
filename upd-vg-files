@@ -21,8 +21,7 @@ fi
 
 cp configure.ac-orig configure.ac
 ed -s configure.ac  <<'EndOfInput'
-/^   none\/Makefile
-i
+/^   none\/Makefile/i
    cputil/Makefile
    cputil/tests/Makefile
    cputil/mindist
@@ -32,8 +31,7 @@ EndOfInput
 
 cp Makefile.am-orig Makefile.am
 ed -s Makefile.am  << 'EndOfInput'
-/^		none
-i
+/^		none/i
 		cputil \
 .
 wq
