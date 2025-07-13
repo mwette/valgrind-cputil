@@ -1,6 +1,6 @@
 # cputil - a valgrind tool for estimating CPU utilization
 
-Copyright (C) 2016-2017,2021,2023 -- Matthew Wette.
+Copyright (C) 2016-2017,2021,2023,2025 -- Matthew Wette.
 
 Permission is granted to copy, distribute and/or modify this document
 under the terms of the GNU Free Documentation License, Version 1.3 or
@@ -39,15 +39,16 @@ int main() {
 
 ## Installation
 
-This works with valgrind-3.22.0.  I assume it will work with 3.22.X.
-To work with older versions of valgrind, try other git branches.
+This works with valgrind-3.25.1.  I assume it will work with 3.25.X.
+To work with older versions of valgrind, try other git branches. To
+update to newer version of valgrind see below.
 
 To install:
 
-1. Download and unpack valgrind-3.22.X
+1. Download and unpack valgrind-3.25.X
 
 2. Clone or otherwise install this cputil distribution in a directory
-   called *cputil* under valgrind-3.22.X
+   called *cputil* under valgrind-3.25.X
 
 3. In the valgrind top-level directory execute:
    ```
@@ -132,4 +133,38 @@ should help.  To apply, from valgring top directory,
    ```
    $ patch -b -p1 < cputil/patch/0001-Drop-MPI-1-support.patch
    ```
+
+## Update to new version
+
+1. Create a new branch
+   ```
+   $ git branch vg3.99
+   $ git checkout vg3.99
+   ```
+
+2. Generate cuts file, and update defaulted
+   ```
+   $ ./gen_tables.py -d
+   $ cd cuts
+   $ diff zero.cut zero.cut.new
+   $ cp default.cut default.cut.new
+   $ edit default.cut.new # <= update any new or deleted fields
+   $ mv default.cut.new default.cut
+   $ mv zero.cut.new zero.cut
+   $ git add default.cut zero.cut
+   $ cd ..
+   ```
+
+3. Generate tables in cu_main.c
+   ```
+   $ ./gen_tables.py
+   $ git add cu_main.c
+   ```
+   
+4  Commit
+   ```
+   $ git commit
+   ```
+
+
 
