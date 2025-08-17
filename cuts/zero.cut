@@ -285,7 +285,11 @@
 0	Iop_2xm1F64
 0	Iop_RoundF128toInt
 0	Iop_RoundF64toInt
+0	Iop_RoundF64toIntA0
+0	Iop_RoundF64toIntE
 0	Iop_RoundF32toInt
+0	Iop_RoundF32toIntA0
+0	Iop_RoundF32toIntE
 0	Iop_MAddF32
 0	Iop_MSubF32
 0	Iop_MAddF64

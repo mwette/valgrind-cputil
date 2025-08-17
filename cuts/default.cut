@@ -285,7 +285,11 @@
 1	Iop_2xm1F64
 1	Iop_RoundF128toInt
 1	Iop_RoundF64toInt
+1	Iop_RoundF64toIntA0
+1	Iop_RoundF64toIntE
 1	Iop_RoundF32toInt
+1	Iop_RoundF32toIntA0
+1	Iop_RoundF32toIntE
 1	Iop_MAddF32
 1	Iop_MSubF32
 2	Iop_MAddF64
